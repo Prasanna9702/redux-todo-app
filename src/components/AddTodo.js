@@ -1,32 +1,40 @@
-import React, { useState } from "react";
-import { useDispatch } from "react-redux";
-import { addTodo } from "../features/todos/todoSlice";
+import React,{useState} from "react";
+import api from "../api/axios";
 
-const AddTodo = () => {
-  const [title, setTitle] = useState("");
-  const dispatch = useDispatch();
+function AddTodo({fetchTodos}){
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!title.trim()) return;
+ const [title,setTitle] = useState("");
 
-    dispatch(addTodo(title));
-    setTitle("");
-  };
+ const addTask = async (e)=>{
+  e.preventDefault();
 
-  return (
-    <form onSubmit={handleSubmit}>
-      <input
-        type="text"
-        placeholder="Enter task..."
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-      />
-      <button type="submit" className="add-btn">
-        Add
-      </button>
-    </form>
-  );
-};
+  await api.post("/todos/add",{
+   todo:title,
+   completed:false,
+   userId:1
+  });
 
-export default AddTodo;
+  setTitle("");
+
+  fetchTodos();
+ }
+
+ return(
+
+  <form className="add-task" onSubmit={addTask}>
+
+   <input
+    placeholder="Enter new task"
+    value={title}
+    onChange={(e)=>setTitle(e.target.value)}
+   />
+
+   <button>Add</button>
+
+  </form>
+
+ )
+
+}
+
+export default AddTodo

@@ -1,0 +1,129 @@
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#4facfe,#00f2fe);
+  min-height:100vh;
+}
+
+/* Center containers */
+.container{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+/* Card UI */
+.card{
+  background:white;
+  padding:40px;
+  border-radius:12px;
+  width:380px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* Title */
+.title{
+  text-align:center;
+  margin-bottom:25px;
+  color:#333;
+}
+
+/* Inputs */
+.input{
+  width:100%;
+  padding:10px;
+  margin-bottom:15px;
+  border-radius:6px;
+  border:1px solid #ddd;
+  font-size:14px;
+}
+
+/* Buttons */
+.button{
+  width:100%;
+  padding:10px;
+  background:#4facfe;
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.button:hover{
+  background:#3a8be0;
+}
+
+/* Todo Page */
+
+.todo-container{
+  max-width:800px;
+  margin:auto;
+  padding:40px;
+}
+
+.todo-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logout-btn{
+  background:#ff4b5c;
+  color:white;
+  border:none;
+  padding:8px 15px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.add-task{
+  display:flex;
+  margin-top:20px;
+}
+
+.add-task input{
+  flex:1;
+  padding:10px;
+  border-radius:6px 0 0 6px;
+  border:1px solid #ccc;
+}
+
+.add-task button{
+  padding:10px 20px;
+  background:#28c76f;
+  color:white;
+  border:none;
+  border-radius:0 6px 6px 0;
+}
+
+/* Todo Card */
+
+.todo-card{
+  background:white;
+  padding:15px;
+  margin-top:15px;
+  border-radius:8px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+/* Status */
+
+.badge{
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:12px;
+  color:white;
+}
+
+.completed{
+  background:#28c76f;
+}
+
+.pending{
+  background:#ff9f43;
+}

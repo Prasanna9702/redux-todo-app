@@ -1,33 +1,25 @@
 import React from "react";
-import { useDispatch } from "react-redux";
-import { deleteTodo, toggleTodo } from "../features/todos/todoSlice";
 
-const TodoItem = ({ todo }) => {
-  const dispatch = useDispatch();
+function TodoItem({todo}){
 
-  return (
-    <li className={todo.completed ? "completed" : ""}>
-      <span>
-        {todo.title} - {todo.completed ? "Completed" : "Pending"}
-      </span>
+ return(
 
-      <div className="todo-buttons">
-        <button
-          className="complete-btn"
-          onClick={() => dispatch(toggleTodo(todo.id))}
-        >
-          Toggle
-        </button>
+  <div className="todo-card">
 
-        <button
-          className="delete-btn"
-          onClick={() => dispatch(deleteTodo(todo.id))}
-        >
-          Delete
-        </button>
-      </div>
-    </li>
-  );
-};
+   <span style={{
+    textDecoration:todo.completed ? "line-through":"none"
+   }}>
+    {todo.todo}
+   </span>
 
-export default TodoItem;
+   <span className={`badge ${todo.completed ? "completed":"pending"}`}>
+    {todo.completed ? "Completed":"Pending"}
+   </span>
+
+  </div>
+
+ )
+
+}
+
+export default TodoItem

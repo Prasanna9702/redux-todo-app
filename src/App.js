@@ -1,17 +1,17 @@
 import React from "react";
-import AddTodo from "./components/AddTodo";
-import TodoList from "./components/TodoList";
-import Filter from "./components/Filter";
-import "./App.css";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Login from "./pages/Login";
+import TodoPage from "./pages/TodoPage";
+import "./styles.css";
 
 function App() {
   return (
-    <div className="app-container">
-      <h1>Redux Todo App</h1>
-      <AddTodo />
-      <Filter />
-      <TodoList />
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/todos" element={<TodoPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
